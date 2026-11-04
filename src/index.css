@@ -1,0 +1,50 @@
+
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  background: #ffffff;
+  color: #181818;
+}
+
+
+/* =========================================
+   SPARKLE SOLUTIONS - ANNOUNCEMENT TICKER
+========================================= */
+
+.sparkle-marquee {
+  animation: sparkle-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.sparkle-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes sparkle-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-marquee {
+    animation: none;
+  }
+}
+
