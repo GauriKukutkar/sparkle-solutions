@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Menu,
   Phone,
-  Sparkles,
   X,
 } from "lucide-react";
 
