@@ -12,6 +12,14 @@ import {
   Target,
 } from "lucide-react";
 
+import karunesh from "../assets/karunesh_sir.png";
+import { motion } from "framer-motion";
+
+import riteshAote from "../assets/Ritesh.png";
+import abhishekSingh from "../assets/Abhishekh.png";
+import roshniShekhar from "../assets/Roshni2.png";
+import sudhanshuShekhar from "../assets/Sudhanshu.png";
+
 const reasons = [
   {
     number: "01",
@@ -215,6 +223,287 @@ export default function WhySparkle() {
           </div>
         </div>
       </section>
+
+      
+{/* ======================================
+    FOUNDER & ACADEMIC LEADERSHIP
+====================================== */}
+
+<section className="relative overflow-hidden bg-[#171717] py-20 lg:py-28">
+  <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+
+    {/* FOUNDER IMAGE */}
+    <motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
+  viewport={{ once: true }}
+>
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E1D5]">
+        <img
+          src={karunesh}
+          alt="Karunesh Kumar"
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
+
+      <div className="absolute -bottom-4 -right-4 -z-0 h-full w-full border border-[#FFDA36]/50" />
+
+      <div className="absolute -bottom-7 -left-4 bg-[#E32620] px-6 py-4 sm:-left-7">
+        <p className="text-2xl font-black text-white">Since 2007</p>
+        <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/75">
+          A Journey of Education
+        </p>
+      </div>
+    </motion.div>
+
+    {/* CONTENT */}
+    <motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
+  viewport={{ once: true }}
+>
+      <div className="flex items-center gap-3">
+        <span className="h-[2px] w-9 bg-[#E32620]" />
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#FFDA36]">
+          Leadership & Mentorship
+        </span>
+      </div>
+
+      <h2 className="mt-7 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+        Education Beyond
+        <span className="block text-[#FFDA36]">
+          The Classroom.
+        </span>
+      </h2>
+
+      <p className="mt-7 text-sm leading-8 text-white/65 sm:text-base">
+        At Sparkle Solutions, education has always been about
+        more than preparing students for competitive examinations.
+        Under the guidance of Karunesh Kumar Sir, the institute
+        has been committed to shaping confident, disciplined
+        and responsible individuals since 2007.
+      </p>
+
+      <p className="mt-5 text-sm leading-8 text-white/65 sm:text-base">
+        With years of experience working alongside dedicated
+        faculty, he believes in creating an environment where
+        students receive academic guidance, personal attention
+        and the encouragement to grow beyond their textbooks.
+      </p>
+
+      <p className="mt-5 text-sm leading-8 text-white/65 sm:text-base">
+        From strengthening concepts to building confidence,
+        discipline and character, the aim is to help every
+        student become better prepared for both examinations
+        and the responsibilities of life.
+      </p>
+
+      <div className="mt-9 border-l-2 border-[#FFDA36] pl-5">
+        <p className="text-lg font-bold leading-relaxed text-white sm:text-xl">
+          "We don't just prepare students for exams.
+          We help prepare them for life."
+        </p>
+      </div>
+
+      <div className="mt-8">
+        <p className="text-lg font-black text-white">
+          Karunesh Kumar
+        </p>
+        <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFDA36]">
+          Founder & Director · Sparkle Solutions
+        </p>
+      </div>
+    </motion.div>
+
+  </div>
+</section>
+
+
+
+{/* ======================================
+    FACULTY TEAM
+====================================== */}
+
+<section className="relative overflow-hidden bg-[#F7F5EF] py-20 lg:py-28">
+
+  <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+
+    {/* SECTION HEADING */}
+    <motion.div
+      initial={{ opacity: 0, y: 25 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
+      viewport={{ once: true }}
+      className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+    >
+      <div>
+        <div className="flex items-center gap-3">
+          <span className="h-[2px] w-9 bg-[#E32620]" />
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#E32620]">
+            The People Behind The Progress
+          </span>
+        </div>
+
+        <h2 className="mt-5 text-4xl font-black leading-tight text-[#171717] sm:text-5xl">
+          Meet Our
+          <span className="text-[#E32620]"> Faculty.</span>
+        </h2>
+      </div>
+
+      <p className="max-w-md text-sm leading-7 text-[#171717]/60">
+        A dedicated academic team focused on building strong
+        concepts, encouraging curiosity and guiding students
+        towards their academic goals.
+      </p>
+    </motion.div>
+
+    {/* FEATURED FACULTY */}
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+      {/* RITESH AOTE */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+        className="group bg-white"
+      >
+        <div className="relative aspect-[4/4.5] overflow-hidden bg-[#E9E3D9]">
+          <img
+            src={riteshAote}
+            alt="Ritesh Aote"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+          <span className="absolute left-4 top-4 bg-[#E32620] px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white">
+            Founder Member
+          </span>
+        </div>
+
+        <div className="border-b-2 border-transparent p-5 transition-colors group-hover:border-[#E32620]">
+          <h3 className="text-lg font-black text-[#171717]">
+            Ritesh Aote
+          </h3>
+          <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E32620]">
+            Head of Chemistry
+          </p>
+          <p className="mt-4 text-xs leading-6 text-[#171717]/60">
+            Leading the Chemistry department since the institute's
+            inception, with a focus on conceptual understanding,
+            student confidence and academic progress.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* ABHISHEK SINGH */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        viewport={{ once: true }}
+        className="group bg-white"
+      >
+        <div className="aspect-[4/4.5] overflow-hidden bg-[#E9E3D9]">
+          <img
+            src={abhishekSingh}
+            alt="Abhishek Singh"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+
+        <div className="border-b-2 border-transparent p-5 transition-colors group-hover:border-[#E32620]">
+          <h3 className="text-lg font-black text-[#171717]">
+            Abhishek Singh
+          </h3>
+          <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E32620]">
+            HOD · Physics
+          </p>
+          <p className="mt-4 text-xs leading-6 text-[#171717]/60">
+            Heading the Physics department and contributing to
+            the institute's academic guidance for students.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* ROSHNI SHEKHAR */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        viewport={{ once: true }}
+        className="group bg-white"
+      >
+        <div className="aspect-[4/4.5] overflow-hidden bg-[#E9E3D9]">
+          <img
+            src={roshniShekhar}
+            alt="Roshni Shekhar"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+
+        <div className="border-b-2 border-transparent p-5 transition-colors group-hover:border-[#E32620]">
+          <h3 className="text-lg font-black text-[#171717]">
+            Roshni Shekhar
+          </h3>
+          <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E32620]">
+            HOD · Biology
+          </p>
+          <p className="mt-4 text-xs leading-6 text-[#171717]/60">
+            Leading the Biology department and supporting
+            students in their academic preparation.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* SUDHANSHU SHEKHAR */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        viewport={{ once: true }}
+        className="group bg-white"
+      >
+        <div className="aspect-[4/4.5] overflow-hidden bg-[#E9E3D9]">
+          <img
+            src={sudhanshuShekhar}
+            alt="Sudhanshu Shekhar"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+
+        <div className="border-b-2 border-transparent p-5 transition-colors group-hover:border-[#E32620]">
+          <h3 className="text-lg font-black text-[#171717]">
+            Sudhanshu Shekhar
+          </h3>
+          <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#E32620]">
+            HOD · Computer Science
+          </p>
+          <p className="mt-4 text-xs leading-6 text-[#171717]/60">
+            Heading the Computer Science department and
+            contributing to students' academic development.
+          </p>
+        </div>
+      </motion.div>
+
+    </div>
+
+    {/* BOTTOM STATEMENT */}
+    <div className="mt-12 flex flex-col gap-4 border-t border-[#171717]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+      <p className="max-w-xl text-sm font-semibold leading-7 text-[#171717]/70">
+        Different subjects. One shared commitment to helping
+        students move forward with confidence.
+      </p>
+
+      <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#E32620]">
+        Sparkle Solutions · Since 2007
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
 
       {/* Learning approach */}
       <section className="px-6 py-16 md:px-10 md:py-24 lg:px-16">

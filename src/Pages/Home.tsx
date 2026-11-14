@@ -16,6 +16,8 @@ import {
   Atom,
   FlaskConical,
   Brain,
+  MapPin,
+  Phone,
   Target,
   Users,
   Lightbulb,
@@ -24,7 +26,6 @@ import {
   Sparkles,
    ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -39,12 +40,13 @@ import banner3 from "../assets/banner3.jpeg";
 
 import groupPhoto from "../assets/group_photo.jpeg";
 import happyStudents from "../assets/happy students.jpeg";
-// import classroom from "../assets/classroom.jpeg";
+import classroom from "../assets/classroom.jpeg";
 import facultyPhoto from "../assets/with faculty.jpeg";
 import directorPhoto from "../assets/karunesh.jpeg";
 import personalAttention from "../assets/personal attention.jpeg";
 import classPhoto from "../assets/class.jpeg";
 import officePhoto from "../assets/office2.jpeg";
+import Studentsresults from "../Components/Studentsresults";
 
 // ==========================================
 // ANIMATION VARIANTS
@@ -94,6 +96,8 @@ const staggerContainer: Variants = {
     },
   },
 };
+
+
 
 // ==========================================
 // COURSE DATA
@@ -252,39 +256,52 @@ function RevealImage({
 // ==========================================
 
 export default function Home() {
-  const heroRef = useRef<HTMLDivElement>(null);
+ 
+const heroRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
+const { scrollYProgress } = useScroll({
+  target: heroRef,
+  offset: ["start start", "end start"],
+});
 
-  // const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.45]);
 
-  const heroSlides = [
+const heroSlides = [
   {
     image: banner1,
-    label: "A LEGACY OF LEARNING",
+    eyebrow: "ESTABLISHED 2007",
+    title: "A LEGACY OF",
+    highlight: "LEARNING.",
+    description: "Building strong foundations. Creating successful futures.",
+    number: "01",
   },
   {
     image: banner2,
-    label: "LEARN WITH PURPOSE",
+    eyebrow: "EXCELLENCE THROUGH EDUCATION",
+    title: "LEARN WITH",
+    highlight: "PURPOSE.",
+    description: "The right guidance can change the direction of your future.",
+    number: "02",
   },
   {
     image: banner3,
-    label: "BUILD YOUR FUTURE",
+    eyebrow: "YOUR FUTURE STARTS HERE",
+    title: "DREAM BIG.",
+    highlight: "ACHIEVE BIGGER.",
+    description: "Focused preparation for JEE, NEET and competitive examinations.",
+    number: "03",
   },
 ];
 
 const [activeSlide, setActiveSlide] = useState(0);
 
 useEffect(() => {
-  const interval = setInterval(() => {
+  const interval = window.setInterval(() => {
     setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-  }, 6000);
+  }, 6500);
 
-  return () => clearInterval(interval);
+  return () => window.clearInterval(interval);
 }, []);
 
   return (
@@ -294,331 +311,176 @@ useEffect(() => {
           01. CINEMATIC HERO
       ====================================== */}
 
-{/* ==========================================
-    01. CINEMATIC HERO CAROUSEL
-========================================== */}
-
 <section
   ref={heroRef}
-  className="relative isolate flex min-h-[570px] items-center overflow-hidden bg-[#151515] sm:min-h-[610px] lg:min-h-[680px]"
+  className="relative isolate min-h-[650px] overflow-hidden bg-[#111] sm:min-h-[520px] lg:min-h-[590px]"
 >
-
-  {/* BACKGROUND IMAGE CAROUSEL */}
-
-  <div className="absolute inset-0 -z-20 overflow-hidden">
-
+  {/* Background image */}
+  <motion.div
+    style={{ y: heroY, opacity: heroOpacity }}
+    className="absolute inset-0 -z-20 h-[115%] w-full"
+  >
     <AnimatePresence mode="sync">
       <motion.img
         key={activeSlide}
         src={heroSlides[activeSlide].image}
-        alt="Sparkle Solutions academic environment"
-        initial={{ opacity: 0, scale: 1.06 }}
+        alt="Students at Sparkle Solutions"
+        initial={{ opacity: 0, scale: 1.08 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
         transition={{
-          opacity: { duration: 1.2 },
+          opacity: { duration: 1.4 },
           scale: { duration: 7, ease: "linear" },
         }}
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
     </AnimatePresence>
+  </motion.div>
 
-  </div>
+  {/* Image treatment */}
+  <div className="absolute inset-0 -z-10 bg-black/35" />
+  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 
-  {/* DARK IMAGE OVERLAYS */}
+  {/* Decorative accent */}
+  <div className="absolute left-0 top-0 h-full w-[5px] bg-[#E32620]" />
 
-  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#101010]/75 via-[#101010]/60 to-[#101010]/15" />
+  {/* Hero content */}
+  <div className="mx-auto flex min-h-[650px] max-w-[1500px] items-center px-6 pb-28 pt-28 sm:min-h-[720px] sm:px-10 lg:min-h-[790px] lg:px-16">
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={activeSlide}
+        initial={{ opacity: 0, y: 35 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        transition={{ duration: 0.65, ease: "easeOut" }}
+        className="max-w-4xl"
+      >
+        {/* Eyebrow */}
+        <div className="mb-7 flex items-center gap-4">
+          <span className="h-[2px] w-12 bg-[#E32620]" />
 
-  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101010]/65 via-transparent to-[#101010]/15" />
+          <p className="text-xs font-bold tracking-[0.3em] text-[#FFDA36] sm:text-sm">
+            {heroSlides[activeSlide].eyebrow}
+          </p>
+        </div>
 
-  {/* DECORATIVE LIGHT */}
+        {/* Main heading */}
+        <h1 className="text-[clamp(2.3rem,6vw,4.5rem)] font-black leading-[0.95] tracking-[-0.055em] text-white">
+          {heroSlides[activeSlide].title}
+          <br />
 
-  <div className="pointer-events-none absolute -right-32 top-10 -z-10 h-96 w-96 rounded-full bg-[#E32620]/15 blur-[120px]" />
-
-  {/* HERO CONTENT */}
-
-  <motion.div
-    style={{ opacity: heroOpacity }}
-    className="relative mx-auto grid w-full max-w-[1440px] items-center px-6 py-20 md:px-10 lg:grid-cols-[1.2fr_0.8fr] lg:px-14 lg:py-24"
-  >
-
-    <motion.div
-      variants={staggerContainer}
-      initial="hidden"
-      animate="visible"
-      className="max-w-2xl"
-    >
-
-      {/* ADMISSION BADGE */}
-
-      <motion.div variants={fadeUp}>
-        <div className="inline-flex items-center gap-3 rounded-full border border-[#FFDA36]/30 bg-black/30 px-4 py-2.5 backdrop-blur-md">
-
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFDA36] opacity-70" />
-            <span className="relative h-2 w-2 rounded-full bg-[#FFDA36]" />
+          <span className="relative inline-block text-[#FFDA36]">
+            {heroSlides[activeSlide].highlight}
+            <span className="absolute -bottom-3 left-0 h-[5px] w-1/3 bg-[#E32620]" />
           </span>
+        </h1>
 
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#FFDA36] sm:text-xs">
-            Admissions Open · 2027–28
-          </span>
+        {/* Description */}
+        <p className="mt-9 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
+          {heroSlides[activeSlide].description}
+        </p>
 
+        {/* CTA */}
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link
+            to="/courses"
+            className="group inline-flex items-center gap-4 bg-[#E32620] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#c91d18]"
+          >
+            EXPLORE COURSES
+            <ArrowUpRight
+              size={18}
+              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </Link>
+
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-3 border border-white/40 px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-[#FFDA36] hover:text-[#FFDA36]"
+          >
+            DISCOVER SPARKLE
+            <ArrowRight size={17} />
+          </Link>
         </div>
       </motion.div>
+    </AnimatePresence>
+  </div>
 
-      {/* BRAND LINE */}
+  {/* Bottom slide information */}
+  <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/20 bg-black/25 backdrop-blur-sm">
+    <div className="mx-auto flex max-w-[1500px] flex-col gap-5 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
 
-      <motion.p
-        variants={fadeUp}
-        className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-white/65 sm:text-xs"
-      >
-        Karunesh Kumar's Sparkle Solutions
-        <span className="mx-2 text-[#FFDA36]">·</span>
-        Since 2007
-      </motion.p>
+      {/* Left label */}
+      <div className="flex items-center gap-4">
+        <span className="text-2xl font-black text-[#FFDA36]">
+          {heroSlides[activeSlide].number}
+        </span>
 
-      {/* MAIN HEADING */}
+        <div>
+          <p className="text-[10px] font-bold tracking-[0.25em] text-white/50">
+            SPARKLE SOLUTIONS
+          </p>
+          <p className="text-xs font-semibold tracking-wider text-white">
+            SINCE 2007
+          </p>
+        </div>
+      </div>
 
-      <motion.h1
-        variants={fadeUp}
-        className="mt-5 text-[34px] font-black leading-[1.13] tracking-[-0.035em] text-white sm:text-[44px] lg:text-[52px] xl:text-[58px]"
-      >
-        Every Great Future
-        <br />
-
-        Begins With A
-
-        <span className="relative mt-1 block text-[#FFDA36]">
-          Strong Foundation.
-
-          <motion.span
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{
-              duration: 1.1,
-              delay: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="absolute -bottom-2 left-0 h-[3px] w-[65%] origin-left rounded-full bg-[#E32620]"
+      {/* Progress indicators */}
+      <div className="flex items-center gap-3">
+        {heroSlides.map((slide, index) => (
+          <button
+            key={slide.number}
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            onClick={() => setActiveSlide(index)}
+            className={`relative h-[3px] overflow-hidden transition-all duration-500 ${
+              activeSlide === index
+                ? "w-16 bg-[#FFDA36]"
+                : "w-8 bg-white/40 hover:bg-white"
+            }`}
           />
-
-        </span>
-      </motion.h1>
-
-      {/* DESCRIPTION */}
-
-      <motion.p
-        variants={fadeUp}
-        className="mt-7 max-w-lg text-[13px] leading-7 text-white/70 sm:text-sm"
-      >
-        Great results begin with clear concepts, focused preparation
-        and the right guidance. Build your academic foundation with
-        Sparkle Solutions.
-      </motion.p>
-
-      {/* CTA BUTTONS */}
-
-      <motion.div
-        variants={fadeUp}
-        className="mt-7 flex flex-wrap gap-3"
-      >
-
-        <AnimatedButton to="/courses">
-          Explore Courses
-        </AnimatedButton>
-
-        <AnimatedButton to="/contact" secondary>
-          Enquire Now
-        </AnimatedButton>
-
-      </motion.div>
-
-      {/* EXAM CATEGORIES */}
-
-      <motion.div
-        variants={fadeUp}
-        className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/20 pt-5"
-      >
-
-        {["JEE", "NEET", "MHT-CET", "XI–XII"].map((item) => (
-          <span
-            key={item}
-            className="text-[10px] font-extrabold tracking-[0.13em] text-white/75 sm:text-xs"
-          >
-            {item}
-            <span className="ml-2 text-[#FFDA36]">✦</span>
-          </span>
         ))}
+      </div>
 
-      </motion.div>
-
-    </motion.div>
-
-    {/* RIGHT SIDE VISUAL */}
-
-    <motion.div
-      initial={{ opacity: 0, x: 45 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.9, delay: 0.4 }}
-      className="relative hidden min-h-[400px] items-center justify-center lg:flex"
-    >
-
-      {/* FLOATING STUDENT IMAGE */}
-
-      {/* <motion.div
-        animate={{ y: [0, -9, 0] }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="relative h-[330px] w-[270px] overflow-hidden rounded-2xl border border-white/25 bg-white/10 p-2 shadow-2xl"
-      >
-
-        <img
-          src={happyStudents}
-          alt="Sparkle Solutions students"
-          className="h-full w-full rounded-xl object-cover"
-        />
-
-      </motion.div> */}
-
-      {/* EXPERIENCE BADGE */}
-
-      {/* <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -right-1 top-2 z-20 flex h-[88px] w-[88px] flex-col items-center justify-center rounded-full border-[4px] border-[#151515] bg-[#FFDA36] shadow-xl"
-      >
-        <span className="text-2xl font-black text-[#171717]">
-          19+
+      {/* Navigation */}
+      <div className="flex items-center gap-3">
+        <span className="mr-2 text-xs font-bold tracking-widest text-white">
+          {heroSlides[activeSlide].number}
+          <span className="mx-2 text-white/40">/</span>
+          03
         </span>
 
-        <span className="text-[8px] font-extrabold uppercase tracking-wider text-[#171717]">
-          Years
-        </span>
+        <button
+          type="button"
+          aria-label="Previous slide"
+          onClick={() =>
+            setActiveSlide(
+              (prev) => (prev - 1 + heroSlides.length) % heroSlides.length
+            )
+          }
+          className="flex h-10 w-10 items-center justify-center border border-white/40 text-white transition-all hover:border-[#FFDA36] hover:bg-[#FFDA36] hover:text-black"
+        >
+          <ChevronLeft size={19} />
+        </button>
 
-      </motion.div> */}
-
-      {/* FLOATING CLASSROOM CARD */}
-
-      {/* <motion.div
-        animate={{ y: [0, 9, 0] }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 0.5,
-        }}
-        className="absolute -bottom-5 -left-10 z-20 w-[220px] rounded-xl border border-white/20 bg-white p-2 shadow-2xl"
-      > */}
-
-        {/* <img
-          src={classroom}
-          alt="Sparkle classroom"
-          className="h-[105px] w-full rounded-lg object-cover"
-        /> */}
-
-        {/* <div className="px-3 pb-2 pt-3">
-          <p className="text-xs font-extrabold text-[#222]">
-            Learning with purpose.
-          </p>
-
-          <p className="mt-1 text-[10px] text-gray-500">
-            Building stronger foundations.
-          </p>
-        </div> */}
-
-      {/* </motion.div> */}
-
-    </motion.div>
-
-  </motion.div>
-
-  {/* CAROUSEL CONTROLS */}
-
-  <div className="absolute bottom-7 right-6 z-30 flex items-center gap-3 sm:right-10 lg:right-14">
-
-    {/* SLIDE NUMBER */}
-
-    <span className="mr-2 text-xs font-bold tracking-widest text-white">
-      0{activeSlide + 1}
-      <span className="mx-2 text-white/40">/</span>
-      0{heroSlides.length}
-    </span>
-
-    {/* PREVIOUS */}
-
-    <button
-      type="button"
-      aria-label="Previous slide"
-      onClick={() =>
-        setActiveSlide(
-          (prev) => (prev - 1 + heroSlides.length) % heroSlides.length
-        )
-      }
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 text-white transition-all duration-300 hover:border-[#FFDA36] hover:bg-[#FFDA36] hover:text-[#171717]"
-    >
-      <ChevronLeft size={19} />
-    </button>
-
-    {/* NEXT */}
-
-    <button
-      type="button"
-      aria-label="Next slide"
-      onClick={() =>
-        setActiveSlide(
-          (prev) => (prev + 1) % heroSlides.length
-        )
-      }
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 text-white transition-all duration-300 hover:border-[#FFDA36] hover:bg-[#FFDA36] hover:text-[#171717]"
-    >
-      <ChevronRight size={19} />
-    </button>
-
+        <button
+          type="button"
+          aria-label="Next slide"
+          onClick={() =>
+            setActiveSlide((prev) => (prev + 1) % heroSlides.length)
+          }
+          className="flex h-10 w-10 items-center justify-center border border-white/40 text-white transition-all hover:border-[#FFDA36] hover:bg-[#FFDA36] hover:text-black"
+        >
+          <ChevronRight size={19} />
+        </button>
+      </div>
+    </div>
   </div>
-
-  {/* SLIDE INDICATORS */}
-
-  <div className="absolute bottom-10 left-6 z-30 flex items-center gap-2 sm:left-10 lg:left-14">
-
-    {heroSlides.map((slide, index) => (
-      <button
-        key={slide.label}
-        type="button"
-        aria-label={`Go to slide ${index + 1}`}
-        onClick={() => setActiveSlide(index)}
-        className={`h-[3px] rounded-full transition-all duration-500 ${
-          activeSlide === index
-            ? "w-10 bg-[#FFDA36]"
-            : "w-5 bg-white/40 hover:bg-white"
-        }`}
-      />
-    ))}
-
-  </div>
-
-  {/* SCROLL INDICATOR */}
-
-  <motion.div
-    animate={{ y: [0, 7, 0] }}
-    transition={{ duration: 1.7, repeat: Infinity }}
-    className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/50 xl:flex"
-  >
-    <span className="text-[9px] font-bold uppercase tracking-[0.2em]">
-      Scroll to explore
-    </span>
-
-    <ChevronDown size={17} />
-  </motion.div>
-
 </section>
 
+
+<Studentsresults />
 
       {/* ======================================
           02. ACADEMIC STRIP
@@ -1198,66 +1060,237 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* ======================================
-          09. ADMISSIONS CTA
-      ====================================== */}
+     {/* ======================================
+    09. ADMISSIONS CTA
+====================================== */}
 
-      <section className="relative overflow-hidden bg-[#E32620] py-24 lg:py-32">
+<section className="relative overflow-hidden bg-[#171717] py-20 lg:py-24">
 
-        <div className="pointer-events-none absolute -right-20 -top-40 h-[450px] w-[450px] rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-10 -top-28 h-[350px] w-[350px] rounded-full border border-white/10" />
+  <div className="pointer-events-none absolute -left-32 -top-32 h-[400px] w-[400px] rounded-full bg-[#E32620]/10 blur-[100px]" />
 
-        <div className="relative mx-auto max-w-[1200px] px-6 text-center md:px-10">
+  <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white">
-              <span className="h-2 w-2 rounded-full bg-[#FFDA36]" />
-              Admissions Open · 2027–28
-            </span>
+    {/* LEFT CONTENT */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
+      <div className="mb-8 flex items-center gap-3">
+        <span className="h-[2px] w-10 bg-[#E32620]" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FFDA36]">
+          Admissions Open · 2027–28
+        </span>
+      </div>
 
-            <h2 className="mx-auto mt-9 max-w-4xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Your Future Doesn't
-              <span className="block text-[#FFDA36]">
-                Wait. Neither Should You.
-              </span>
-            </h2>
+      <h2 className="max-w-2xl text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[64px]">
+        Every Big
+        <span className="block text-[#FFDA36]">Achievement</span>
+        Starts With
+        <span className="block">One Decision.</span>
+      </h2>
 
-            <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-white/80 sm:text-base">
-              Take the first step towards your academic goals.
-              Explore our programmes and connect with Sparkle Solutions.
+      <p className="mt-7 max-w-lg text-sm leading-8 text-white/60 sm:text-base">
+        The right guidance can change the direction of your future.
+        Begin your preparation journey with Karunesh Kumar's
+        Sparkle Solutions.
+      </p>
+
+      <div className="mt-9 flex flex-wrap items-center gap-5">
+        <Link
+          to="/contact"
+          className="group inline-flex items-center gap-3 bg-[#E32620] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#FFDA36] hover:text-[#171717]"
+        >
+          Explore Admissions
+          <ArrowUpRight
+            size={18}
+            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </Link>
+
+        <a
+          href="tel:+918806140001"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition-colors hover:text-[#FFDA36]"
+        >
+          <ArrowRight size={16} />
+          Speak with our team
+        </a>
+      </div>
+    </motion.div>
+
+    {/* RIGHT ADMISSION CARD */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="relative"
+    >
+      <div className="relative overflow-hidden bg-[#F7F5EF] p-8 sm:p-10 lg:p-11">
+
+        <div className="absolute right-0 top-0 h-2 w-28 bg-[#E32620]" />
+
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#E32620]">
+          Your Next Chapter
+        </span>
+
+        <h3 className="mt-6 text-3xl font-black leading-tight text-[#171717] sm:text-4xl">
+          Make this year
+          <span className="block text-[#E32620]">count.</span>
+        </h3>
+
+        <p className="mt-5 text-sm leading-7 text-[#171717]/65">
+          Take the first step towards your academic goals.
+          Find the right programme and get started.
+        </p>
+
+        <div className="my-8 h-px bg-[#171717]/10" />
+
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#171717]/45">
+              Building Futures
             </p>
+            <p className="mt-1 text-lg font-black text-[#171717]">
+              Since 2007
+            </p>
+          </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDA36] text-[#171717]">
+            <ArrowUpRight size={25} />
+          </div>
+        </div>
 
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-3 rounded-lg bg-[#FFDA36] px-8 py-4 text-sm font-black text-[#171717] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Begin Your Journey
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
+      </div>
 
+      {/* Decorative red offset */}
+      <div className="absolute -bottom-3 -right-3 -z-0 h-full w-full border border-[#E32620]/50" />
+    </motion.div>
+
+  </div>
+</section>
+
+{/* ======================================
+    10. VISIT SPARKLE SOLUTIONS
+====================================== */}
+
+<section className="relative overflow-hidden bg-[#F7F5EF] py-20 lg:py-24">
+
+  <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]"
+    >
+
+      {/* LEFT CONTENT */}
+      <div>
+        <span className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#E32620]">
+          <span className="h-[2px] w-8 bg-[#E32620]" />
+          Come Visit Us
+        </span>
+
+        <h2 className="mt-7 text-4xl font-black leading-tight tracking-tight text-[#171717] sm:text-5xl">
+          Your Journey
+          <span className="block text-[#E32620]">Starts Here.</span>
+        </h2>
+
+        <p className="mt-6 max-w-md text-sm leading-8 text-[#171717]/65">
+          Visit Sparkle Solutions and explore an environment
+          built around focused learning, expert guidance and
+          academic growth.
+        </p>
+
+        <div className="mt-9 space-y-6">
+
+          <div className="flex gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#FFDA36]">
+              <MapPin size={19} className="text-[#171717]" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#171717]/45">
+                Our Address
+              </p>
+              <p className="mt-2 text-sm font-semibold leading-6 text-[#171717]">
+                9, Yashoda Nagar, Near Renuka Mata Mandir,
+                Hingna Road, Nagpur.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#FFDA36]">
+              <Phone size={19} className="text-[#171717]" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#171717]/45">
+                Call Us
+              </p>
               <a
                 href="tel:+918806140001"
-                className="inline-flex items-center gap-3 rounded-lg border border-white/50 px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#E32620]"
+                className="mt-2 block text-sm font-semibold text-[#171717] hover:text-[#E32620]"
               >
-                Talk To Us
-                <ArrowRight size={17} />
+                +91 88061 40001
               </a>
-
+              <a
+                href="tel:+917875140003"
+                className="mt-1 block text-sm font-semibold text-[#171717] hover:text-[#E32620]"
+              >
+                +91 78751 40003
+              </a>
             </div>
-          </motion.div>
+          </div>
 
         </div>
-      </section>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=9%2C+Yashoda+Nagar%2C+Near+Renuka+Mata+Mandir%2C+Hingna+Road%2C+Nagpur"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-9 inline-flex items-center gap-3 bg-[#171717] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#E32620]"
+        >
+          Get Directions
+          <ArrowUpRight
+            size={18}
+            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </a>
+      </div>
+
+      {/* RIGHT VISUAL */}
+      <div className="relative">
+        <div className="relative aspect-[5/4] overflow-hidden bg-[#E8E3D8]">
+          <img
+            src={classroom}
+            alt="Sparkle Solutions classroom"
+            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+          <div className="absolute bottom-7 left-7 text-white">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFDA36]">
+              Karunesh Kumar's
+            </p>
+            <h3 className="mt-2 text-2xl font-black sm:text-3xl">
+              SPARKLE SOLUTIONS
+            </h3>
+            <p className="mt-2 text-xs font-medium tracking-widest text-white/70">
+              BUILDING FUTURES SINCE 2007
+            </p>
+          </div>
+        </div>
+
+        <div className="absolute -bottom-4 -right-4 -z-0 h-full w-full border-2 border-[#E32620]/30" />
+      </div>
+
+    </motion.div>
+  </div>
+</section>
 
     </main>
   );

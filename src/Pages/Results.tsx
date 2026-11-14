@@ -15,7 +15,7 @@ import {
 import adhiththa from "../assets/adhiththa-t.jpg";
 import shalini from "../assets/shalini-j.jpg";
 import swapnil from "../assets/swapnil-s.jpg";
-import parijad from "../assets/Group.jpeg";
+import parijad from "../assets/parijad-t.jpg";
 import vanshika from "../assets/vanshika-r.jpg";
 import divya from "../assets/divya-r.jpg";
 import aditya from "../assets/aditya-d.jpg";
@@ -29,7 +29,7 @@ import dikshant from "../assets/dikshant-n.jpg";
 import pratik from "../assets/pratik-f.jpg";
 import gauravB from "../assets/gaurav-b.jpg";
 import tejas from "../assets/tejas-p.jpg";
-import yash from "../assets/yash-v.jpg";
+// import yash from "../assets/yash-v.jpg";
 import aryan from "../assets/aryan-d.jpg";
 import gauravJ from "../assets/gaurav-j.jpg";
 import nirali from "../assets/nirali-p.jpg";
@@ -160,13 +160,13 @@ const students = [
     image: tejas,
     type: "Engineering",
   },
-  {
-    name: "Yash V",
-    achievement: "IIT Chennai",
-    category: "IIT",
-    image: yash,
-    type: "Engineering",
-  },
+  // {
+  //   name: "Yash V",
+  //   achievement: "IIT Chennai",
+  //   category: "IIT",
+  //   image: yash,
+  //   type: "Engineering",
+  // },
 
   {
     name: "Aryan D",
@@ -337,11 +337,11 @@ function Results() {
               </div>
 
               <div className="col-span-2 relative min-h-[190px] overflow-hidden">
-                <img
-                  src={students[19].image}
+                {/* <img
+                  src={student}
                   alt="Sparkle Solutions student"
                   className="absolute inset-0 h-full w-full object-cover object-top"
-                />
+                /> */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                 <div className="absolute bottom-5 left-6">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFDA36]">

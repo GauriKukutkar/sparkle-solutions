@@ -52,6 +52,7 @@ export default function AppRoutes() {
 
         <Route path="/contact" element={<Contact />} />
 
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
